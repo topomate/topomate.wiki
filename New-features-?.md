@@ -8,9 +8,20 @@ autonomous_systems:
       - router_num: 1
         hostname: 'MyRouter'
         router_id: '10.1.1.1'
+        static_routes:
+          - ip: '192.168.10.0/24'
+            next_hop:
+              - type: internal
+                router: 2
       - router_num: 3
         hostname: 'TheThirdOne'
         router_id: '10.1.1.3'
+        static_routes:
+          - ip: '192.168.10.0/24'
+            next_hop:
+              - type: external
+                as: 20
+                router: 3
 ```
 
 # BGP options
@@ -49,3 +60,41 @@ autonomous_systems:
         routers: [2,3,5]
 ```
 
+# Configuration items (route-maps, ...)
+
+## BGP communities lists
+
+```yaml
+bgp_communities_lists:
+  standard:
+    - name: SOME_LIST
+      deny: ['10:500', '10:100']
+      permit: all
+  extended:
+    - name: FOOBAR
+      ...
+```
+
+## Route-maps
+
+```yaml
+route-maps:
+  - name: SOME_RM
+    rules:
+      - action: permit
+        order: 10
+        match:
+          community_list: SOME_LIST
+      - action: deny
+        order: 5
+        match:
+          community_list: FOOBAR
+
+  - name: TAG_PROVIDER_IN
+    rules:
+      - action: permit
+        order: 10
+        communities:
+          - value: '20:100'
+            additive: true
+```
