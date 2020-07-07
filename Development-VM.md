@@ -73,17 +73,17 @@ Sample script :
 ```bash
 #!/bin/bash
 
-sudo apt-get update && sudo apt-get upgrade -y
-sudo apt-get install -y docker.io && sudo apt-get install -y openvswitch-switch
-sudo snap install --classic --channel=1.14/stable go
+apt-get update && apt-get upgrade -y
+apt-get install -y docker.io && apt-get install -y openvswitch-switch
+snap install --classic --channel=1.14/stable go
 
 echo "export GOPATH=$HOME/go" >> .bashrc
 echo "export PATH=/snap/bin:$GOPATH/bin:$PATH" >> .bashrc
 
-sudo echo "mpls_router" >> /etc/modules-load.d/modules.conf
-sudo echo "mpls_iptunnel" >> /etc/modules-load.d/modules.conf 
+echo "mpls_router" >> /etc/modules-load.d/modules.conf
+echo "mpls_iptunnel" >> /etc/modules-load.d/modules.conf 
 
-sudo usermod -aG docker topomate
+usermod -aG docker topomate
 
 git clone https://github.com/rahveiz/topomate.git
 ```
