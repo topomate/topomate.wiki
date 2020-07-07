@@ -22,6 +22,15 @@ cd topomate && git pull
 ```
 go build
 ```
+
+### Build the docker image (must be run manually at the moment)
+
+```
+chmod u+x ./images/build.sh
+./images/build.sh
+```
+
+
 ### Start a topology
 
 ```
@@ -33,6 +42,9 @@ go build
 ```
 ./topomate stop examples/bgp/4as.yml
 ```
+
+/!\ Warning: topomate isn't stateful so any modifications of the configuration file between start and stop might leave some containers or links running.
+A simple script is included in `tools/cleanup.sh` that will remove all existing containers and OVS bridges (even if they are not related to topomate).
 
 ## Access a running container
 
