@@ -53,10 +53,11 @@ The following modifications were done on the VM (starting from a clean Ubuntu 20
 * installation of Docker and Open vSwitch with apt
 * installation of Golang using snap
 * export of GOPATH and PATH in `.bashrc`
-* repository cloning
+* enable MPLS kernel modules on startup
 * topomate user added to `docker` group
+* repository cloning
 
-Sample script:
+Sample script :
 
 ```bash
 #!/bin/bash
@@ -72,4 +73,6 @@ sudo echo "mpls_router" >> /etc/modules-load.d/modules.conf
 sudo echo "mpls_iptunnel" >> /etc/modules-load.d/modules.conf 
 
 sudo usermod -aG docker topomate
+
+git clone https://github.com/rahveiz/topomate.git
 ```
