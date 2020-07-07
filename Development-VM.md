@@ -54,4 +54,5 @@ The following modifications were done on the VM (starting from a clean Ubuntu 20
 * installation of Golang using snap
 * export of GOPATH and PATH in `.bashrc`
 * repository cloning
+* topomate user added to `docker` group
 
