@@ -37,6 +37,9 @@ chmod u+x ./images/build.sh
 ./topomate start examples/bgp/4as.yml
 ```
 
+The generated configuration files are stored in `~/.topogen` with the following name : `conf_<ASN>_R<router_num>` (i.e. `conf_2_R1`).
+If you only want to generate configurations without starting containers, run `./topomate generate <path>`.
+
 ### Stop a topology
 
 ```
