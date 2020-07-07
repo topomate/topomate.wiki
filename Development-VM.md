@@ -1,6 +1,6 @@
 # Topomate Development VM
 
-You can download an archive containing a VirtualBox VM already set up with required tools to try the project [at this link](https://topomate.rahveiz.fr/).
+You can download an archive containing a VirtualBox VM already set up with required tools to try the project [at this link](https://seafile.unistra.fr/d/94d03d18222d480d94c8/).
 You only need to extract the `.ova` from the archive and import it to VirtualBox.
 
 If you want to use your own VM, you will find all the requirements at the end of this page.
