@@ -68,5 +68,8 @@ sudo snap install --classic --channel=1.14/stable go
 echo "export GOPATH=$HOME/go" >> .bashrc
 echo "export PATH=/snap/bin:$GOPATH/bin:$PATH" >> .bashrc
 
+sudo echo "mpls_router" >> /etc/modules-load.d/modules.conf
+sudo echo "mpls_iptunnel" >> /etc/modules-load.d/modules.conf 
+
 sudo usermod -aG docker topomate
 ```
