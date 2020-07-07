@@ -1,7 +1,9 @@
-# Topomate Development  VM
+# Topomate Development VM
 
 You can download an archive containing a VirtualBox VM already set up with required tools to try the project.
 You only need to extract the `.ova` from the archive and import it to VirtualBox.
+
+If you want to use your own VM, you will find all the requirements at the end of this page.
 
 ## VM details and basic commands
 
@@ -45,6 +47,15 @@ docker exec -it AS2-R1 vtysh
 ```
 
 To exit the shell, simply run `exit`.
+
+## Requirements
+
+The following requirements must be met to use topomate :
+
+* Docker and Open vSwitch must be installed
+* A working distribution of Golang must be installed (with the `GOAPTH` correctly setup)
+* The user must belong to the `sudo` and `docker` groups
+* If you want to use MPLS, the required kernel modules must be enabled (see below)
 
 ## VM modifications
 
