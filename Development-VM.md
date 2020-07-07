@@ -1,0 +1,47 @@
+# Topomate Dev. VM
+
+You can download an archive containing a VirtualBox VM already set up with required tools to try the project.
+You only need to extract the `.ova` from the archive and import it to VirtualBox.
+
+## VM details and basic commands
+
+The configured used in the VM is `topomate` (which is also the password and the root password).
+In the home directory, you'll find the repository already cloned. **Don't forget to do a `git pull` to fetch the latest version !**
+Everything should be ready to use, you'll find some examples in the `examples` directory.
+
+### Go to the project directory
+
+```
+cd topomate && git pull
+```
+
+### Build
+
+```
+go build
+```
+### Start a topology
+
+```
+./topomate start examples/bgp/4as.yml
+```
+
+### Stop a topology
+
+```
+./topomate stop examples/bgp/4as.yml
+```
+
+## Access a running container
+
+You can access a router using the `docker exec -it` command.
+
+```
+# start a shell in the container (ash, bash, ..)
+docker exec -it AS2-R1 bash
+
+# start directly the FRR vtysh
+docker exec -it AS2-R1 vtysh
+```
+
+To exit the shell, simply run `exit`.
