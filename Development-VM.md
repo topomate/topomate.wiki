@@ -89,8 +89,8 @@ apt-get update && apt-get upgrade -y
 apt-get install -y docker.io && apt-get install -y openvswitch-switch
 snap install --classic --channel=1.14/stable go
 
-echo "export GOPATH=$HOME/go" >> .bashrc
-echo "export PATH=/snap/bin:$GOPATH/bin:$PATH" >> .bashrc
+echo 'export GOPATH=$HOME/go' >> .bashrc
+echo 'export PATH=/snap/bin:$GOPATH/bin:$PATH' >> .bashrc
 
 echo "mpls_router" >> /etc/modules-load.d/modules.conf
 echo "mpls_iptunnel" >> /etc/modules-load.d/modules.conf 
