@@ -56,3 +56,17 @@ The following modifications were done on the VM (starting from a clean Ubuntu 20
 * repository cloning
 * topomate user added to `docker` group
 
+Sample script:
+
+```bash
+#!/bin/bash
+
+sudo apt-get update && sudo apt-get upgrade -y
+sudo apt-get install -y docker.io && sudo apt-get install -y openvswitch-switch
+sudo snap install --classic --channel=1.14/stable go
+
+echo "export GOPATH=$HOME/go" >> .bashrc
+echo "export PATH=/snap/bin:$GOPATH/bin:$PATH" >> .bashrc
+
+sudo usermod -aG docker topomate
+```
