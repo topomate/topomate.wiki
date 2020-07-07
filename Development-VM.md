@@ -99,6 +99,4 @@ echo "mpls_router" >> /etc/modules-load.d/modules.conf
 echo "mpls_iptunnel" >> /etc/modules-load.d/modules.conf 
 
 usermod -aG docker topomate
-
-git clone https://github.com/rahveiz/topomate.git
 ```
