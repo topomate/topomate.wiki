@@ -1,4 +1,4 @@
-# Topomate Dev. VM
+# Topomate Development  VM
 
 You can download an archive containing a VirtualBox VM already set up with required tools to try the project.
 You only need to extract the `.ova` from the archive and import it to VirtualBox.
@@ -45,3 +45,13 @@ docker exec -it AS2-R1 vtysh
 ```
 
 To exit the shell, simply run `exit`.
+
+## VM modifications
+
+The following modifications were done on the VM (starting from a clean Ubuntu 20.04 install) :
+
+* installation of Docker and Open vSwitch with apt
+* installation of Golang using snap
+* export of GOPATH and PATH in `.bashrc`
+* repository cloning
+
