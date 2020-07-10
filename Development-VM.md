@@ -23,22 +23,18 @@ cd topomate && git pull
 go build
 ```
 
-### Build the docker image (must be run manually at the moment)
-
-```
-chmod u+x ./images/build.sh
-./images/build.sh
-```
-
-
 ### Start a topology
 
 ```
 ./topomate start examples/bgp/4as.yml
 ```
 
+Topomate automatically pulls the router image used from [DockerHub](https://hub.docker.com/repository/docker/topomate/router).
+
 The generated configuration files are stored in `~/topomate` with the following name : `conf_<ASN>_R<router_num>` (i.e. `conf_2_R1`).
 If you only want to generate configurations without starting containers, run `./topomate generate <path>`.
+
+If you want to re-use already generated configurations (or if you modified them manually), you can use the flag `--no-generate`.
 
 ### Stop a topology
 
@@ -47,7 +43,15 @@ If you only want to generate configurations without starting containers, run `./
 ```
 
 /!\ Warning: topomate isn't stateful so any modifications of the configuration file between start and stop might leave some containers or links running.
-A simple script is included in `tools/cleanup.sh` that will remove all existing containers and OVS bridges (even if they are not related to topomate).
+A simple script is included in `tools/cleanup.sh` that will remove all existing containers (using a topomate image) and OVS bridges (even if they are not related to topomate).
+
+### Restart a container
+
+```
+./topomate restart <container_name>
+```
+
+When topomate creates OVS bridges and veth pairs, it saves the informations in `~/topomate/links.json` (it will be overridden if you start multiple topologies at the same time, will be corrected later). These informations are used to recreate the links if you need to restart a container.
 
 ## Access a running container
 
